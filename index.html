@@ -4047,12 +4047,12 @@
 
     @media (max-width: 1100px) {
       html {
-        scroll-snap-type: y proximity;
+        scroll-snap-type: y mandatory;
       }
 
       .scene,
       .factory-tour__trigger {
-        scroll-snap-stop: normal;
+        scroll-snap-stop: always;
       }
 
       .factory-tour[data-active-stop="5"]:not(.is-expanded) .factory-tour__copy {
