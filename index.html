@@ -3964,6 +3964,46 @@
         transform: translateX(15vw);
       }
     }
+
+    /* Ajustes finales de lectura en celular: una sola superficie de scroll
+       para el texto del recorrido y copias reubicadas en horizontal. */
+    @media (max-width: 760px) and (orientation: portrait) {
+      .factory-tour[data-active-stop]:not(.is-expanded) {
+        --factory-model-band: clamp(210px, min(46dvh, 92vw), 360px);
+      }
+
+      .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__content {
+        justify-content: flex-start;
+      }
+
+      .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__copy {
+        margin-top: calc(var(--factory-model-band) + clamp(16px, 4vw, 24px));
+      }
+
+      .factory-tour[data-active-stop="5"]:not(.is-expanded) .factory-tour__copy {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+
+    @media (max-width: 350px) and (orientation: portrait) {
+      .factory-tour__body,
+      .factory-tour__fact,
+      .factory-tour__programme,
+      .factory-tour__quote {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 1100px) and (orientation: landscape) and (max-height: 640px) and (pointer: coarse) {
+      .decade__copy,
+      .year-2011__copy {
+        top: 14%;
+        left: 8%;
+        width: 40%;
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
