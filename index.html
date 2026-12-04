@@ -4004,6 +4004,149 @@
         max-width: none;
       }
     }
+
+    /* Indicador de avance del recorrido. */
+    .progress-rail[hidden] {
+      display: none;
+    }
+
+    .progress-rail {
+      position: fixed;
+      z-index: 10;
+      right: 24px;
+      width: 4px;
+      height: 104px;
+      pointer-events: none;
+      top: calc(50% - 52px);
+    }
+
+    .progress-rail__marks {
+      display: flex;
+      width: 4px;
+      height: 104px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-rail__mark {
+      display: block;
+      width: 4px;
+      height: 4px;
+      flex: 0 0 4px;
+      border-radius: 50%;
+      background: rgba(17, 19, 22, .45);
+      box-shadow: 0 0 1px rgba(255, 255, 255, .8);
+      transition: height .2s ease, border-radius .2s ease, background-color .2s ease;
+    }
+
+    .progress-rail__mark.is-current {
+      height: 12px;
+      flex-basis: 12px;
+      border-radius: 999px;
+      background: var(--red);
+    }
+
+    .progress-rail__mark--final {
+      width: 4px;
+      height: 4px;
+      flex-basis: 4px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(17, 19, 22, .45);
+    }
+
+    .progress-rail__mark--final.is-current {
+      height: 12px;
+      flex-basis: 12px;
+      border-radius: 999px;
+      background: var(--red);
+    }
+
+    .progress-rail__label {
+      display: none;
+    }
+
+    .progress-rail__count {
+      display: none;
+    }
+
+    .progress-rail__next {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: inline-flex;
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #242629;
+      cursor: pointer;
+      font: 700 18px/1 var(--font-body);
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .progress-rail__next::before {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(17, 19, 22, .38);
+      border-radius: 50%;
+      background: rgba(248, 246, 239, .42);
+      content: "";
+    }
+
+    .progress-rail__next > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-rail__next:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--red);
+    }
+
+    .progress-rail__status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1100px) {
+      .progress-rail {
+        right: 4px;
+      }
+
+      .progress-rail__next {
+        top: 12px;
+        right: auto;
+        bottom: auto;
+        left: 12px;
+      }
+    }
+
+    @media (max-width: 760px) and (orientation: portrait) {
+      .progress-rail__label {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-rail__mark {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4042,6 +4185,24 @@
   </svg>
 
   <main class="story" aria-label="">
+    <nav class="progress-rail" aria-label="Progreso del recorrido" hidden>
+      <div class="progress-rail__marks" aria-hidden="true">
+        <span class="progress-rail__mark"><span class="progress-rail__label">Inicio</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Qué es</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">90s</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">2011</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">2014</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Parada 1</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Parada 2</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Parada 3</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Parada 4</span></span>
+        <span class="progress-rail__mark"><span class="progress-rail__label">Parada 5</span></span>
+        <span class="progress-rail__mark progress-rail__mark--final"><span class="progress-rail__label">Encuentro</span></span>
+      </div>
+      <span class="progress-rail__count" aria-hidden="true">1/11</span>
+      <button class="progress-rail__next" type="button" aria-label="Ir a lo siguiente" tabindex="-1"><span aria-hidden="true">↓</span></button>
+      <span class="progress-rail__status" aria-live="polite">Sección 1 de 11</span>
+    </nav>
     <section class="scene scene--cover is-active" id="inicio" aria-label="">
       <div class="scene__background" aria-hidden="true"></div>
       <div class="scene__layout">
@@ -4408,6 +4569,77 @@
     const scrollCue = document.querySelector(".scroll-cue");
     const shareStoryButton = document.querySelector("#share-story");
     const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const progressRail = document.querySelector(".progress-rail");
+    const progressMarks = Array.from(document.querySelectorAll(".progress-rail__mark"));
+    const progressCount = document.querySelector(".progress-rail__count");
+    const progressStatus = document.querySelector(".progress-rail__status");
+    const progressNextButton = document.querySelector(".progress-rail__next");
+    const progressEntries = [
+      document.querySelector("#inicio"),
+      document.querySelector("#que-es"),
+      document.querySelector("#noventa"),
+      document.getElementById("2011"),
+      document.getElementById("2014"),
+      ...tourTriggers,
+      document.querySelector("#cierre")
+    ];
+    let progressCurrentIndex = 0;
+
+    const getProgressIndex = () => {
+      const viewportCenter = window.innerHeight / 2;
+      const tourBounds = tour.getBoundingClientRect();
+      if (
+        !tour.classList.contains("is-expanded") &&
+        tourBounds.top <= viewportCenter &&
+        tourBounds.bottom > viewportCenter
+      ) {
+        return 4 + Number(tour.dataset.activeStop);
+      }
+
+      const activeScene = progressEntries.findIndex((entry) => entry?.classList.contains("is-active"));
+      if (activeScene > 0) return activeScene;
+
+      const currentEntry = progressEntries.findIndex((entry) => {
+        if (!entry) return false;
+        const bounds = entry.getBoundingClientRect();
+        return bounds.top <= viewportCenter && bounds.bottom > viewportCenter;
+      });
+      return currentEntry >= 0 ? currentEntry : progressCurrentIndex;
+    };
+
+    const syncProgress = (index = getProgressIndex()) => {
+      if (index < 0 || index >= progressEntries.length) return;
+      progressCurrentIndex = index;
+      const isHidden = index === 0 || index === progressEntries.length - 1 || tour.classList.contains("is-expanded");
+      progressRail.hidden = isHidden;
+      progressNextButton.tabIndex = isHidden ? -1 : 0;
+      if (isHidden && document.activeElement === progressNextButton) progressNextButton.blur();
+      progressMarks.forEach((mark, markIndex) => mark.classList.toggle("is-current", markIndex === index));
+      progressCount.textContent = `${index + 1}/${progressEntries.length}`;
+      progressStatus.textContent = `Sección ${index + 1} de ${progressEntries.length}`;
+    };
+
+    progressNextButton.addEventListener("click", () => {
+      const isTourStop = progressCurrentIndex >= 5 && progressCurrentIndex <= 9;
+      const scrollContainer = document.querySelector(".factory-tour__content");
+      const scrollMax = scrollContainer ? scrollContainer.scrollHeight - scrollContainer.clientHeight : 0;
+      if (isTourStop && scrollContainer && scrollMax > 2 && scrollContainer.scrollTop < scrollMax - 2) {
+        const scrollAmount = Math.min(Math.max(120, scrollContainer.clientHeight * .72), scrollMax - scrollContainer.scrollTop);
+        scrollContainer.scrollBy({
+          top: scrollAmount,
+          behavior: reducedMotionPreference.matches ? "auto" : "smooth"
+        });
+        return;
+      }
+
+      const nextEntry = progressEntries[progressCurrentIndex + 1];
+      if (nextEntry) {
+        nextEntry.scrollIntoView({
+          behavior: reducedMotionPreference.matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+    });
 
     const hotspotCards = Array.from(document.querySelectorAll(".factory-tour__hotspot-card"));
     const hotspotButtons = new Map();
@@ -4737,6 +4969,7 @@
         setCinematicCameraMotion(true);
         tour.classList.add("is-expanded");
         document.documentElement.classList.add("is-model-expanded");
+        syncProgress();
         factoryModel.removeAttribute("disable-zoom");
         factoryModel.removeAttribute("disable-pan");
         scenes.forEach((scene) => scene.setAttribute("aria-hidden", "true"));
@@ -4758,6 +4991,7 @@
 
       tour.classList.remove("is-expanded");
       document.documentElement.classList.remove("is-model-expanded");
+      syncProgress();
       setCinematicCameraMotion(true);
       factoryModel.setAttribute("disable-zoom", "");
       factoryModel.setAttribute("disable-pan", "");
@@ -4802,6 +5036,7 @@
         panel.setAttribute("aria-hidden", String(!isCurrent));
       });
       animateTourEntry();
+      syncProgress();
     };
 
     factoryModel.addEventListener("load", () => {
@@ -4906,6 +5141,9 @@
       if (scrollCue) scrollCue.classList.toggle("is-hidden", window.scrollY > 24);
     }, { passive: true });
 
+    window.addEventListener("hashchange", () => window.requestAnimationFrame(() => syncProgress()));
+    window.addEventListener("load", () => window.requestAnimationFrame(() => syncProgress()), { once: true });
+
     const syncLazyVideo = (video, shouldPlay) => {
       if (!video) return;
       if (!shouldPlay || reducedMotionPreference.matches) {
@@ -4994,21 +5232,25 @@
         scrollFrame = window.requestAnimationFrame(() => {
           scrollFrame = 0;
           updateActiveStop();
+          syncProgress();
         });
       }, { passive: true });
 
       window.addEventListener("resize", () => {
         updateActiveStop();
+        syncProgress();
         if (!tour.classList.contains("is-expanded")) {
           factoryModel.cameraOrbit = getStoryCameraOrbit(tour.dataset.activeStop);
         }
       });
       updateActiveStop();
+      syncProgress();
     } else {
       lazyBackgroundScenes.forEach((scene) => scene.classList.add("has-lazy-background"));
       scenes.forEach((scene) => scene.classList.add("is-active"));
       tourIsVisible = true;
       setActiveStop("1");
+      syncProgress();
     }
   </script>
 </body>
