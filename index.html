@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Fábrica MadyGraf">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script id="model-viewer-script" type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     @font-face {
       font-family: "Etrusco Now";
@@ -825,13 +825,6 @@
       transform: translateY(-2px);
     }
 
-    .tour__library {
-      position: absolute;
-      width: 0;
-      height: 0;
-      overflow: hidden;
-    }
-
     .factory-tour {
       --factory-blue: #1764de;
       --tour-accent: var(--red);
@@ -899,17 +892,6 @@
       padding: 0 2% 0 0;
     }
 
-    .factory-tour[data-active-stop="5"] .factory-tour__fallback {
-      top: -5%;
-      right: auto;
-      left: -10%;
-      width: 90%;
-      height: 110%;
-      transform: perspective(1400px) rotateY(-7deg) scale(1.5);
-    }
-
-
-
     .factory-tour__sticky {
       position: sticky;
       z-index: 1;
@@ -975,8 +957,7 @@
         visibility .55s ease;
     }
 
-    .factory-tour__model-frame,
-    .factory-tour__fallback {
+    .factory-tour__model-frame {
       position: absolute;
     }
 
@@ -1253,7 +1234,6 @@
     }
 
     .factory-tour.is-expanded .factory-tour__visual::before,
-    .factory-tour.is-expanded .factory-tour__fallback,
     .factory-tour.is-expanded .factory-tour__copy {
       opacity: 0;
       pointer-events: none;
@@ -1655,43 +1635,6 @@
       }
     }
 
-    .factory-tour__fallback {
-      top: 2%;
-      right: -12%;
-      width: 65%;
-      height: 96%;
-      overflow: visible;
-      transform-origin: 55% 52%;
-      transition:
-        transform 1.2s cubic-bezier(.2, .7, .2, 1),
-        opacity .55s ease,
-        visibility .55s ease;
-    }
-
-    .factory-tour[data-active-stop="1"] .factory-tour__fallback {
-      transform: perspective(1400px) rotateY(-7deg) scale(1.02);
-    }
-
-    .factory-tour[data-active-stop="2"] .factory-tour__fallback {
-      transform: perspective(1400px) translateX(2%) rotateY(12deg) scale(1.04);
-    }
-
-    .factory-tour[data-active-stop="3"] .factory-tour__fallback {
-      transform: perspective(1400px) translateX(-2%) rotateY(-13deg) scale(1.08);
-    }
-
-    .factory-tour[data-active-stop="4"] .factory-tour__fallback {
-      transform: perspective(1400px) translateY(-10.5%) rotateX(38deg) rotateZ(-7deg) scale(1.06);
-    }
-
-    .factory-tour__fallback {
-      display: none;
-    }
-
-    .factory-tour.has-model-error:not(.has-3d-model) .factory-tour__fallback {
-      display: block;
-    }
-
     @media (min-width: 761px) {
       .factory-tour[data-active-stop="3"]:not(.is-expanded) .factory-tour__model-frame {
         left: 54%;
@@ -1721,33 +1664,6 @@
       .factory-tour[data-active-stop="2"]:not(.is-expanded) .factory-tour__hotspot[data-hotspot-id="festivales"] .factory-tour__hotspot-label {
         display: none;
       }
-    }
-
-    .factory-tour__focus {
-      opacity: 0;
-      transition: opacity .65s ease;
-    }
-
-    .factory-tour[data-active-stop="1"] .factory-tour__focus--gate,
-    .factory-tour[data-active-stop="2"] .factory-tour__focus--care,
-    .factory-tour[data-active-stop="3"] .factory-tour__focus--ecology,
-    .factory-tour[data-active-stop="4"] .factory-tour__focus--science {
-      opacity: 1;
-    }
-
-    .factory-tour__ecology-path {
-      fill: none;
-      stroke: var(--tour-accent);
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      stroke-linecap: round;
-      stroke-width: 6;
-      filter: drop-shadow(0 0 7px rgba(71, 116, 93, .3));
-      transition: stroke-dashoffset 1.4s ease .2s;
-    }
-
-    .factory-tour[data-active-stop="3"] .factory-tour__ecology-path {
-      stroke-dashoffset: 0;
     }
 
     .factory-tour__copy {
@@ -2242,13 +2158,6 @@
         transform: translateX(0);
       }
 
-      .factory-tour__fallback {
-        top: -4%;
-        right: -18%;
-        width: 92%;
-        height: 42%;
-      }
-
       .factory-tour__expand {
         z-index: 24;
         top: clamp(120px, 23svh, 220px);
@@ -2297,14 +2206,6 @@
         max-width: none;
         overflow: visible;
         overscroll-behavior: auto;
-      }
-
-      .factory-tour[data-active-stop="5"] .factory-tour__fallback {
-        top: -2%;
-        left: -10%;
-        width: 120%;
-        height: 90%;
-        transform: perspective(1000px) rotateY(-4deg) scale(1.22);
       }
 
       .factory-tour.is-expanded .factory-tour__expand {
@@ -3443,14 +3344,6 @@
         left: auto;
       }
 
-      .factory-tour[data-active-stop="5"] .factory-tour__fallback {
-        top: 0;
-        right: 0;
-        left: 0;
-        width: 100%;
-        height: 40%;
-        transform: none;
-      }
     }
 
     @media (max-width: 760px) {
@@ -3545,15 +3438,6 @@
         top: calc(40% + 8px);
         right: 12px;
         left: auto;
-      }
-
-      .factory-tour[data-active-stop="5"] .factory-tour__fallback {
-        top: 0;
-        right: 0;
-        left: 0;
-        width: 100%;
-        height: 40%;
-        transform: none;
       }
 
       .factory-tour.is-expanded.has-hotspot-open {
@@ -3724,16 +3608,6 @@
         transform-origin: center;
       }
 
-      .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__fallback {
-        top: 0;
-        right: 0;
-        left: 0;
-        width: 100%;
-        height: var(--factory-model-band);
-        transform: translateY(clamp(18px, 6vw, 26px)) scale(1.04);
-        transform-origin: center;
-      }
-
       .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__content {
         inset: 0;
         display: flex;
@@ -3822,17 +3696,6 @@
         top: 0;
         left: 0;
         width: 100%;
-        height: 100%;
-        transform: scale(1.1);
-        transform-origin: center;
-      }
-
-      .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__fallback {
-        top: 0;
-        right: auto;
-        bottom: 0;
-        left: 0;
-        width: 50%;
         height: 100%;
         transform: scale(1.1);
         transform-origin: center;
@@ -4142,6 +4005,95 @@
       }
     }
 
+    .factory-tour__model-error {
+      position: absolute;
+      z-index: 6;
+      top: 50%;
+      right: 8%;
+      width: min(360px, 40%);
+      color: #242629;
+      text-align: center;
+      transform: translateY(-50%);
+    }
+
+    .factory-tour__model-error[hidden] {
+      display: none;
+    }
+
+    .factory-tour__model-error p {
+      margin: 0 0 12px;
+      font-size: clamp(14px, 1.6vw, 18px);
+      font-weight: 700;
+    }
+
+    .factory-tour__model-retry {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid rgba(36, 38, 41, .45);
+      border-radius: 4px;
+      background: rgba(248, 246, 239, .5);
+      color: #242629;
+      cursor: pointer;
+      font: 700 14px/1 var(--font-body);
+    }
+
+    .factory-tour.has-model-error:not(.has-3d-model) .factory-tour__model-frame,
+    .factory-tour.has-model-error:not(.has-3d-model) .factory-tour__hotspot,
+    .factory-tour.has-model-error:not(.has-3d-model) .factory-tour__expand {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    @media (max-width: 1100px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+
+      .scene,
+      .factory-tour__trigger {
+        scroll-snap-stop: normal;
+      }
+
+      .factory-tour[data-active-stop="5"]:not(.is-expanded) .factory-tour__copy {
+        max-height: none;
+        overflow: visible;
+        overscroll-behavior: auto;
+        touch-action: auto;
+        -webkit-overflow-scrolling: auto;
+      }
+
+      .factory-tour[data-active-stop]:not(.is-expanded) .factory-tour__content {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: auto;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .factory-tour__model-error {
+        top: 18%;
+        right: 8%;
+        left: 8%;
+        width: auto;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1100px) and (orientation: landscape) {
+      .factory-tour__model-error {
+        top: 50%;
+        right: auto;
+        left: 4%;
+        width: 42%;
+        transform: translateY(-50%);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .progress-rail__mark {
         transition: none;
@@ -4150,40 +4102,6 @@
   </style>
 </head>
 <body>
-  <svg class="tour__library" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="factory-maquette" viewBox="0 0 900 620">
-        <ellipse cx="474" cy="505" rx="395" ry="87" fill="#030405" opacity=".42"/>
-        <polygon points="60,465 447,595 845,410 463,287" fill="#242a2d" stroke="#667078" stroke-width="2"/>
-        <path d="M94 462 445 578 809 409" fill="none" stroke="#4b555a" stroke-width="2" stroke-dasharray="9 10"/>
-        <polygon points="185,274 423,170 662,258 406,375" fill="#647078" stroke="#b6c0c3" stroke-width="3"/>
-        <polygon points="185,274 406,375 406,491 185,392" fill="#343d42" stroke="#889398" stroke-width="3"/>
-        <polygon points="406,375 662,258 662,375 406,491" fill="#20282d" stroke="#889398" stroke-width="3"/>
-        <polygon points="206,282 423,188 637,266 406,368" fill="#768187" opacity=".45"/>
-        <path d="M201 316 406 410M201 345 406 438M201 374 406 466" fill="none" stroke="#58646a" stroke-width="3"/>
-        <path d="M423 388 645 286M423 419 645 317M423 450 645 348" fill="none" stroke="#505a60" stroke-width="3"/>
-        <path d="M218 298 218 388M250 313 250 403M282 328 282 418M314 342 314 432M346 357 346 447M378 372 378 462" fill="none" stroke="#9eaaae" stroke-width="7" opacity=".8"/>
-        <path d="M447 357 447 471M488 338 488 452M529 320 529 434M570 301 570 415M611 283 611 397" fill="none" stroke="#aab4b8" stroke-width="7" opacity=".76"/>
-        <polygon points="468,307 606,245 691,276 551,340" fill="#8a969b" stroke="#c2cbcd" stroke-width="3"/>
-        <polygon points="468,307 551,340 551,425 468,392" fill="#49545a" stroke="#9ca7ab" stroke-width="3"/>
-        <polygon points="551,340 691,276 691,361 551,425" fill="#303a40" stroke="#9ca7ab" stroke-width="3"/>
-        <path d="M480 321 540 345V382L480 358ZM564 346 676 295V330L564 381Z" fill="#10171b" stroke="#758187" stroke-width="3"/>
-        <path d="M85 438 168 466V501L85 473Z" fill="#101416" stroke="#a3afb2" stroke-width="4"/>
-        <path d="M73 432 178 468M73 481 178 516" fill="none" stroke="#e0e5e5" stroke-width="5"/>
-        <path d="M102 440V488M125 448V496M148 456V504" stroke="#879398" stroke-width="4"/>
-        <polygon points="706,369 746,351 785,365 744,384" fill="#26383a" stroke="#8ab6ad" stroke-width="3"/>
-        <polygon points="706,369 744,384 744,405 706,390" fill="#183033" stroke="#739990" stroke-width="3"/>
-        <polygon points="744,384 785,365 785,386 744,405" fill="#142629" stroke="#739990" stroke-width="3"/>
-        <path d="M716 370 746 357 775 367M716 380 744 391 775 377" fill="none" stroke="#5fc4cb" stroke-width="3"/>
-        <path d="M755 400C790 386 813 394 840 376" fill="none" stroke="#2f91aa" stroke-width="17" opacity=".8"/>
-        <path d="M755 397C790 383 813 391 840 373" fill="none" stroke="#79d8ec" stroke-width="3" opacity=".9"/>
-        <path d="M318 489 400 516M332 478 413 505M346 467 426 494" stroke="#a8b0ad" stroke-width="3" opacity=".6"/>
-        <path d="M710 402 749 389M723 413 761 399M737 424 774 410" stroke="#9ba8a7" stroke-width="3" opacity=".62"/>
-        <path d="M258 514 265 516M273 519 280 521M288 524 295 526M303 529 310 531M318 534 325 536" stroke="#d7dddb" stroke-width="5" stroke-linecap="round" opacity=".6"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <main class="story" aria-label="">
     <nav class="progress-rail" aria-label="Progreso del recorrido" hidden>
       <div class="progress-rail__marks" aria-hidden="true">
@@ -4286,29 +4204,10 @@
         <div class="factory-tour__content">
         <div class="scene__layout tour__layout">
           <div class="factory-tour__visual">
-            <svg class="factory-tour__fallback" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid meet">
-              <use href="#factory-maquette"></use>
-              <g class="factory-tour__focus factory-tour__focus--gate">
-                <path d="M350 350 389 368V427L350 409Z" fill="var(--red)" opacity=".82"/>
-                <path d="M350 350 389 368V427L350 409Z" fill="none" stroke="#fff" stroke-width="3"/>
-              </g>
-              <g class="factory-tour__focus factory-tour__focus--care">
-                <polygon points="468,307 606,245 691,276 551,340 551,425 468,392" fill="var(--theme-care)" opacity=".32"/>
-                <path d="M468 307 606 245 691 276 551 340V425" fill="none" stroke="var(--theme-care)" stroke-width="5"/>
-              </g>
-              <g class="factory-tour__focus factory-tour__focus--ecology">
-                <path d="M715 396C755 380 791 397 839 371" fill="none" stroke="var(--theme-ecology)" stroke-width="28" opacity=".22"/>
-                <path class="factory-tour__ecology-path" pathLength="1" d="M715 396C755 380 791 397 839 371"/>
-                <path d="M724 391 742 359 775 369 787 384" fill="none" stroke="var(--theme-ecology)" stroke-width="4"/>
-              </g>
-              <g class="factory-tour__focus factory-tour__focus--science">
-                <polygon points="185,274 423,170 662,258 406,375" fill="var(--theme-science)" opacity=".1"/>
-                <path d="M185 274 423 170 662 258M223 290 459 194 695 278M263 308 496 211 729 294M303 326 534 229 762 309" fill="none" stroke="var(--theme-science)" stroke-width="3" opacity=".65"/>
-                <path d="M294 226 516 327M359 198 584 301M426 170 651 274" fill="none" stroke="var(--theme-science)" stroke-width="3" opacity=".5"/>
-                <circle cx="305" cy="255" r="13" fill="var(--theme-science)" opacity=".78"/>
-                <circle cx="586" cy="265" r="13" fill="var(--theme-science)" opacity=".78"/>
-              </g>
-            </svg>
+            <div class="factory-tour__model-error" role="status" hidden>
+              <p>No pudimos cargar la maqueta 3D.</p>
+              <button type="button" class="factory-tour__model-retry" onclick="location.reload()">Reintentar</button>
+            </div>
             <div class="factory-tour__model-frame">
               <model-viewer
                 class="factory-tour__model"
@@ -4559,9 +4458,12 @@
     const tourTriggers = Array.from(document.querySelectorAll(".factory-tour__trigger"));
     const tourPanels = Array.from(document.querySelectorAll(".factory-tour__panel"));
     const factoryModel = document.querySelector("#factory-model");
+    const modelViewerScript = document.querySelector("#model-viewer-script");
     const bagModel = document.querySelector(".factory-tour__bag-model");
     const notebookModel = document.querySelector(".factory-tour__notebook-model");
     const factoryModelFrame = document.querySelector(".factory-tour__model-frame");
+    const modelErrorMessage = document.querySelector(".factory-tour__model-error");
+    const tourContent = document.querySelector(".factory-tour__content");
     const tourCopy = document.querySelector(".factory-tour__copy");
     const expandButton = document.querySelector("#factory-tour-expand");
     const careInfoCard = document.querySelector(".factory-tour__care-card");
@@ -4621,7 +4523,7 @@
 
     progressNextButton.addEventListener("click", () => {
       const isTourStop = progressCurrentIndex >= 5 && progressCurrentIndex <= 9;
-      const scrollContainer = document.querySelector(".factory-tour__content");
+      const scrollContainer = tourContent;
       const scrollMax = scrollContainer ? scrollContainer.scrollHeight - scrollContainer.clientHeight : 0;
       if (isTourStop && scrollContainer && scrollMax > 2 && scrollContainer.scrollTop < scrollMax - 2) {
         const scrollAmount = Math.min(Math.max(120, scrollContainer.clientHeight * .72), scrollMax - scrollContainer.scrollTop);
@@ -4674,6 +4576,13 @@
     let hasAnimatedTourEntry = false;
     let factoryModelLoaded = false;
     let tourIsVisible = false;
+
+    const showModelError = () => {
+      tour.classList.add("has-model-error");
+      tour.classList.remove("has-3d-model");
+      modelErrorMessage.hidden = false;
+      expandButton.disabled = true;
+    };
 
     const animateTourEntry = () => {
       if (
@@ -5017,6 +4926,7 @@
     const setActiveStop = (stop) => {
       if (tour.dataset.activeStop !== stop) {
         clearCameraResetTimer();
+        tourContent.scrollTop = 0;
         tourPanels.forEach((panel) => {
           panel.scrollTop = 0;
         });
@@ -5043,6 +4953,7 @@
       factoryModelLoaded = true;
       tour.classList.remove("has-model-error");
       tour.classList.add("has-3d-model");
+      modelErrorMessage.hidden = true;
       setCinematicCameraMotion(true);
       factoryModel.setAttribute("camera-orbit", getStoryCameraOrbit(tour.dataset.activeStop));
       expandButton.disabled = false;
@@ -5068,11 +4979,15 @@
     });
 
     factoryModel.addEventListener("error", (event) => {
-      if (!tour.classList.contains("has-3d-model")) {
-        tour.classList.add("has-model-error");
-      }
+      showModelError();
       console.error("No se pudo cargar la maqueta 3D de MadyGraf; se mantiene la vista de respaldo.", event);
     });
+
+    modelViewerScript?.addEventListener("error", showModelError, { once: true });
+    modelViewerScript?.addEventListener("load", () => {
+      if (!window.customElements?.get("model-viewer")) showModelError();
+    }, { once: true });
+    if (!modelViewerScript || !window.customElements) showModelError();
 
     expandButton.addEventListener("click", () => {
       tour.classList.add("has-user-picked");
