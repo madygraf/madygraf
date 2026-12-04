@@ -4,7 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
-  <title></title>
+  <title>MadyGraf - Fábrica sin patrón</title>
+  <meta name="description" content="Cooperativa gráfica gestionada por sus trabajadores en la zona norte de la provincia de Buenos Aires.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="MadyGraf - Fábrica sin patrón">
+  <meta property="og:description" content="Cooperativa gráfica gestionada por sus trabajadores en la zona norte de la provincia de Buenos Aires.">
+  <meta property="og:url" content="https://madygraf.github.io/madygraf/">
+  <meta property="og:image" content="https://madygraf.github.io/madygraf/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fábrica MadyGraf">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     @font-face {
@@ -181,8 +192,37 @@
     }
 
     .scene--cover .scene__background {
-      background: url("img/fondo%20inicio.webp") center / cover no-repeat;
+      background: url("img/fondo-inicio-1920.webp") center / cover no-repeat;
       transform: scale(1.02);
+    }
+
+    .cover__shortcut {
+      position: absolute;
+      z-index: 4;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%;
+      display: inline-flex;
+      min-height: 48px;
+      max-width: calc(100% - 24px);
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cover__shortcut:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px var(--red);
     }
 
     .cover__factory {
@@ -878,7 +918,7 @@
       height: 100svh;
       overflow: hidden;
       background-color: var(--paper);
-      background-image: url("img/fondo%20inicio.webp");
+      background-image: url("img/fondo-inicio-1920.webp");
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
@@ -3433,7 +3473,7 @@
         max-width: 760px;
         margin: 0 auto;
         padding: 20px clamp(20px, 7vw, 32px) 56px;
-        background: #f0f0ec url("img/fondo%20inicio.webp") center / cover no-repeat;
+        background: #f0f0ec url("img/fondo-inicio-1920.webp") center / cover no-repeat;
         color: #242629;
         scroll-snap-align: none;
       }
@@ -3886,7 +3926,7 @@
         max-width: 760px;
         margin: 0 auto;
         padding: 20px 24px 48px;
-        background: #f0f0ec url("img/fondo%20inicio.webp") center / cover no-repeat;
+        background: #f0f0ec url("img/fondo-inicio-1920.webp") center / cover no-repeat;
         color: #242629;
         scroll-snap-align: none;
       }
@@ -3965,7 +4005,7 @@
     <section class="scene scene--cover is-active" id="inicio" aria-label="">
       <div class="scene__background" aria-hidden="true"></div>
       <div class="scene__layout">
-        <img class="cover__factory" src="img/mady%20inicio.webp" alt="" aria-hidden="true">
+        <img class="cover__factory" src="img/mady-inicio-2560.webp" alt="" aria-hidden="true">
         <div class="cover__copy">
           <h1 class="cover__title"></h1>
           <strong class="cover__subtitle"></strong>
@@ -3975,6 +4015,7 @@
           <span>SCROLLEÁ<br>PARA AVANZAR</span>
         </div>
       </div>
+      <a class="cover__shortcut" href="#cierre"></a>
     </section>
 
     <section class="scene scene--about" id="que-es" aria-label="">

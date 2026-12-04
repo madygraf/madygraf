@@ -6,7 +6,8 @@ window.MADYGRAF_CONTENT = {
   cover: {
     label: 'Inicio',
     title: 'MADYGRAF',
-    subtitle: 'Fábrica sin patrón.'
+    subtitle: 'Fábrica sin patrón.',
+    shortcut: 'Encuentro 5 de diciembre'
   },
   history: {
     about: {
@@ -125,7 +126,7 @@ window.MADYGRAF_CONTENT = {
       volanta: 'Sábado 5 de diciembre de 2026',
       title: 'Lanzamiento de la Juventud por la Revolución Socialista',
       subtitle: 'Encuentro en Madygraf con Myriam Bregman y Luca Bonfante',
-      text: 'Milei y los empresarios declararon un plan de guerra hacia las familias trabajadoras, los jubilados, las mujeres y diversidades: pretenden avanzar contra los derechos conquistados, contra el régimen laboral, contra la educación y la salud pública. Es necesario combatirlos en las calles y sin bajar los brazos, como hacen quienes llaman a esperar a las elecciones y adaptarnos a los pedidos del FMI.<br><br>Necesitamos encontrarnos quienes luchamos por un mundo mejor, un mundo posible, donde las necesidades estén al servicio de las mayorías populares y no de un pequeño grupo que se enriquece a costa de la miseria de las y los trabajadores. Para eso, la coordinación entre sectores que resisten es fundamental. Madygraf tuvo y tiene sus puertas abiertas para el encuentro, la organización, el esparcimiento y la discusión política. Es un ejemplo pequeño de la sociedad por la que peleamos.',
+      text: 'Milei y los empresarios declararon un plan de guerra hacia las familias trabajadoras, los jubilados, las mujeres y diversidades: pretenden avanzar contra los derechos conquistados, contra el régimen laboral, contra la educación y la salud pública. Hay que combatirlos en las calles y sin bajar los brazos, no esperar a las elecciones ni adaptarse a los pedidos del FMI, como proponen otros.<br><br>Necesitamos encontrarnos quienes luchamos por un mundo mejor, un mundo posible, donde las necesidades estén al servicio de las mayorías populares y no de un pequeño grupo que se enriquece a costa de la miseria de las y los trabajadores. Para eso, la coordinación entre sectores que resisten es fundamental. Madygraf tuvo y tiene sus puertas abiertas para el encuentro, la organización, el esparcimiento y la discusión política. Es un ejemplo pequeño de la sociedad por la que peleamos.',
       points: [],
       articleUrl: 'https://www.laizquierdadiario.com/Con-encuentros-en-todo-el-pais-y-acto-central-en-Madygraf-con-Myriam-Bregman-se-lanzara-la-Juventud',
       instagramUrl: 'https://www.instagram.com/p/Df708vHID0E/?img_index=1'
@@ -151,6 +152,7 @@ window.MADYGRAF_CONTENT = {
   setAttribute('#inicio', 'aria-label', content.cover.label);
   setHtml('.cover__title', content.cover.title);
   setHtml('.cover__subtitle', content.cover.subtitle);
+  setHtml('.cover__shortcut', content.cover.shortcut);
 
   setAttribute('#que-es', 'aria-label', content.history.about.label);
   setHtml('.about__copy', content.history.about.text);
