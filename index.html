@@ -4050,6 +4050,10 @@
         scroll-snap-type: y mandatory;
       }
 
+      html.snap-libre {
+        scroll-snap-type: none;
+      }
+
       .scene,
       .factory-tour__trigger {
         scroll-snap-stop: always;
@@ -5130,6 +5134,8 @@
       tourObserver.observe(tour);
 
       let scrollFrame = 0;
+      const paradaFiveTrigger = document.querySelector("#parada-5");
+      const mobileViewport = window.matchMedia("(max-width: 1100px)");
       const updateActiveStop = () => {
         if (tour.classList.contains("is-expanded")) return;
 
@@ -5148,6 +5154,12 @@
           scrollFrame = 0;
           updateActiveStop();
           syncProgress();
+          if (mobileViewport.matches && paradaFiveTrigger) {
+            const paradaFiveStart = paradaFiveTrigger.getBoundingClientRect().top + window.scrollY;
+            document.documentElement.classList.toggle("snap-libre", window.scrollY > paradaFiveStart + 8);
+          } else {
+            document.documentElement.classList.remove("snap-libre");
+          }
         });
       }, { passive: true });
 
